@@ -28,7 +28,24 @@ interface Chunk {
   rest: number;
   cool: number;
   dead?: boolean;
+  /** Morceau issu d'une coupe : il finira par disparaître en fondu. */
+  debris: boolean;
+  /** Images depuis sa création. */
+  age: number;
+  /** Images passées immobile au sol. */
+  idle: number;
+  /** Avancement du fondu (0 = pas commencé). */
+  fade: number;
 }
+
+/* ---------- disparition des débris ---------- */
+const IDLE_BEFORE_FADE = 150; // ~2,5 s posé au sol avant de s'effacer
+const MAX_AGE = 540; // ~9 s : un débris qui bouge encore finit quand même par partir
+const FADE_FRAMES = 40; // durée du fondu
+const MAX_DEBRIS = 14; // au-delà, les plus anciens s'effacent tout de suite
+const MAX_CHUNKS = 40; // garde-fou absolu
+const MAX_SOIL = 120;
+const SOIL_LIFE = 90; // grains de terre : s'effacent ~1,5 s après être retombés
 interface Drag {
   id: number;
   t: number;
@@ -169,10 +186,23 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
     let groundY = 0;
     let layers: Record<'back' | 'pots' | 'soil' | 'kat' | 'fx', PIXI.Container>;
     let chunks: Chunk[] = [];
-    let soil: Array<{ g: PIXI.Graphics; vx: number; vy: number; done: boolean }> = [];
+    let soil: Array<{ g: PIXI.Graphics; vx: number; vy: number; done: boolean; t: number }> = [];
+    /** Dessin du pot tracé une seule fois, partagé par tous les morceaux. */
+    let potArt: PIXI.Graphics | null = null;
     let fx: Array<{ c: PIXI.Container; age: number }> = [];
-    let kat: null | { c: PIXI.Container; L: number; asleep: boolean; drag: Drag | null; A: VPt; B: VPt } = null;
+    let kat: null | {
+      c: PIXI.Container;
+      L: number;
+      asleep: boolean;
+      drag: Drag | null;
+      A: VPt;
+      B: VPt;
+      /** Retour animé sur le support après avoir été lâché au-dessus. */
+      snap: null | { t: number; x: number; y: number; a: number };
+    } = null;
     let stand: Pt = { x: 0, y: 0 };
+    /** Halo du support : visible quand on tient le katana assez près pour le reposer. */
+    let glow: PIXI.Graphics | null = null;
 
     /* ---------- dessin ---------- */
     function leaf(g: PIXI.Graphics, x: number, y: number, a: number, len: number) {
@@ -269,6 +299,7 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
       vr?: number;
       still?: boolean;
       cool?: number;
+      debris?: boolean;
     }) {
       const c0 = centroid(o.bowl.concat(o.plant));
       const c = new PIXI.Container();
@@ -277,8 +308,7 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
       if (o.world) c.position.set(o.world.x, o.world.y);
       else c.position.set((o.x0 ?? 0) + c0.x * S, (o.y0 ?? 0) + c0.y * S);
       c.rotation = o.rot ?? 0;
-      const art = new PIXI.Graphics();
-      drawPotArt(art);
+      const art = new PIXI.Graphics(potArt!.geometry);
       c.addChild(art);
       if (o.poly !== FULL) {
         const m = new PIXI.Graphics();
@@ -302,6 +332,10 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
         still: !!o.still,
         rest: 0,
         cool: o.cool ?? 0,
+        debris: !!o.debris,
+        age: 0,
+        idle: 0,
+        fade: 0,
       };
       chunks.push(ch);
       return ch;
@@ -327,6 +361,9 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
       W = room!.clientWidth;
       app.renderer.resize(W, room!.clientHeight);
       app.stage.removeChildren().forEach((c) => c.destroy({ children: true }));
+      potArt?.destroy();
+      potArt = new PIXI.Graphics();
+      drawPotArt(potArt);
       chunks = [];
       soil = [];
       fx = [];
@@ -383,7 +420,13 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
       sg.drawRect(-118, -59, 7, 15);
       sg.drawRect(84, -59, 7, 15);
       sg.endFill();
-      st.addChild(sg);
+      glow = new PIXI.Graphics();
+      glow.lineStyle(3, C.teal, 1);
+      glow.beginFill(C.teal, 0.18);
+      glow.drawRoundedRect(-200, -124, 400, 90, 30);
+      glow.endFill();
+      glow.alpha = 0;
+      st.addChild(glow, sg);
       layers.back.addChild(st);
       stand = { x: W / 2, y: groundY - 100 * S };
 
@@ -398,7 +441,15 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
       drawKatana(kg);
       kc.addChild(kg);
       layers.kat.addChild(kc);
-      kat = { c: kc, L: 360 * S, asleep: true, drag: null, A: { x: 0, y: 0, px: 0, py: 0 }, B: { x: 0, y: 0, px: 0, py: 0 } };
+      kat = {
+        c: kc,
+        L: 360 * S,
+        asleep: true,
+        drag: null,
+        A: { x: 0, y: 0, px: 0, py: 0 },
+        B: { x: 0, y: 0, px: 0, py: 0 },
+        snap: null,
+      };
       restKatana();
       host!.style.visibility = 'visible';
     }
@@ -412,7 +463,39 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
       kat.B = { x: stand.x + L / 2, y, px: stand.x + L / 2, py: y };
       kat.asleep = true;
       kat.drag = null;
+      kat.snap = null;
       syncKatana();
+    }
+
+    /** Le centre de la lame est au-dessus du support : la lâcher la repose. */
+    function nearStand() {
+      if (!kat) return false;
+      const cx = (kat.A.x + kat.B.x) / 2;
+      const cy = (kat.A.y + kat.B.y) / 2;
+      return Math.abs(cx - stand.x) < 140 * S && Math.abs(cy - stand.y) < 90 * S;
+    }
+
+    /** Retour en douceur sur le support : centre et angle interpolés, la lame garde sa longueur. */
+    function snapStep() {
+      if (!kat?.snap) return;
+      const s = kat.snap;
+      s.t = Math.min(1, s.t + 1 / 14);
+      const e = 1 - (1 - s.t) ** 3;
+      // Angle cible 0 (pommeau à gauche), par le chemin le plus court.
+      let da = -s.a;
+      while (da > Math.PI) da -= Math.PI * 2;
+      while (da < -Math.PI) da += Math.PI * 2;
+      const a = s.a + da * e;
+      const cx = s.x + (stand.x - s.x) * e;
+      const cy = s.y + (stand.y - s.y) * e;
+      const hx = (Math.cos(a) * kat.L) / 2;
+      const hy = (Math.sin(a) * kat.L) / 2;
+      kat.A.x = kat.A.px = cx - hx;
+      kat.A.y = kat.A.py = cy - hy;
+      kat.B.x = kat.B.px = cx + hx;
+      kat.B.y = kat.B.py = cy + hy;
+      syncKatana();
+      if (s.t >= 1) restKatana();
     }
     function syncKatana() {
       if (!kat) return;
@@ -513,7 +596,7 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
       const ux = (B.x - A.x) / len;
       const uy = (B.y - A.y) / len;
       for (const ch of chunks.slice()) {
-        if (ch.cool > 0 || ch.dead) continue;
+        if (ch.cool > 0 || ch.dead || ch.fade > 0) continue;
         for (let t = 0.32; t <= 1.001; t += 0.06) {
           const qx = A.x + t * (B.x - A.x);
           const qy = A.y + t * (B.y - A.y);
@@ -539,7 +622,7 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
     }
 
     function cutChunk(ch: Chunk, P: Pt, D: Pt, wx: number, wy: number) {
-      if (chunks.length > 70) return false;
+      if (chunks.length > MAX_CHUNKS) return false;
       const N = { x: -D.y, y: D.x };
       const kids: Array<{ side: number; poly: Pt[]; bowl: Pt[]; plant: Pt[]; w?: Pt }> = [];
       for (const side of [1, -1]) {
@@ -573,6 +656,7 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
           vy: ch.vy + nwy * k.side * 1.2 - 1.4,
           vr: ch.vr + k.side * (0.02 + Math.random() * 0.03),
           cool: 14,
+          debris: true,
         });
       }
       for (let i = 0; i < 12; i++) {
@@ -582,10 +666,10 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
         g.endFill();
         g.position.set(wx, wy);
         layers.soil.addChild(g);
-        soil.push({ g, vx: (Math.random() - 0.5) * 7, vy: -Math.random() * 6 - 1, done: false });
+        soil.push({ g, vx: (Math.random() - 0.5) * 7, vy: -Math.random() * 6 - 1, done: false, t: 0 });
       }
-      if (soil.length > 260) {
-        soil.splice(0, soil.length - 260).forEach((s) => {
+      if (soil.length > MAX_SOIL) {
+        soil.splice(0, soil.length - MAX_SOIL).forEach((s) => {
           layers.soil.removeChild(s.g);
           s.g.destroy();
         });
@@ -617,7 +701,37 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
       fx.push({ c, age: 0 });
     }
 
+    /** Débris : fondu quand ils sont posés depuis un moment, trop vieux ou trop nombreux. */
+    function debrisStep() {
+      let alive = 0;
+      for (let i = chunks.length - 1; i >= 0; i--) {
+        const p = chunks[i];
+        if (!p.debris) continue;
+        p.age++;
+        if (p.rest > 90) p.idle++;
+        if (p.fade === 0) {
+          // Parcours du plus récent au plus ancien : les anciens au-delà du quota partent en premier.
+          alive++;
+          if (p.idle > IDLE_BEFORE_FADE || p.age > MAX_AGE || alive > MAX_DEBRIS) p.fade = 1;
+        }
+        if (p.fade > 0) {
+          p.fade++;
+          p.c.alpha = Math.max(0, 1 - p.fade / FADE_FRAMES);
+        }
+      }
+      if (chunks.some((p) => p.fade >= FADE_FRAMES)) {
+        chunks = chunks.filter((p) => {
+          if (p.fade < FADE_FRAMES) return true;
+          p.dead = true;
+          layers.pots.removeChild(p.c);
+          p.c.destroy({ children: true });
+          return false;
+        });
+      }
+    }
+
     function piecesStep() {
+      debrisStep();
       for (const p of chunks) {
         if (p.cool > 0) p.cool--;
         if (p.still || p.rest > 90) continue;
@@ -653,8 +767,14 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
           p.c.x = Math.max(0, Math.min(W, p.c.x));
         }
       }
+      let soilGone = false;
       for (const s of soil) {
-        if (s.done) continue;
+        if (s.done) {
+          s.t++;
+          if (s.t > SOIL_LIFE) s.g.alpha = Math.max(0, 1 - (s.t - SOIL_LIFE) / 30);
+          if (s.t > SOIL_LIFE + 30) soilGone = true;
+          continue;
+        }
         s.vy += G;
         s.g.x += s.vx;
         s.g.y += s.vy;
@@ -664,6 +784,14 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
           s.vy = 0;
           if (Math.abs(s.vx) < 0.1) s.done = true;
         }
+      }
+      if (soilGone) {
+        soil = soil.filter((s) => {
+          if (s.t <= SOIL_LIFE + 30) return true;
+          layers.soil.removeChild(s.g);
+          s.g.destroy();
+          return false;
+        });
       }
       for (const f of fx) {
         f.age++;
@@ -680,7 +808,12 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
 
     app.ticker.add(() => {
       if (!kat) return;
-      if (!kat.asleep) katanaStep();
+      if (kat.snap) snapStep();
+      else if (!kat.asleep) katanaStep();
+      if (glow) {
+        const target = kat.drag && nearStand() ? 1 : 0;
+        glow.alpha += (target - glow.alpha) * 0.25;
+      }
       piecesStep();
     });
 
@@ -706,6 +839,7 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
       e.preventDefault();
       e.stopPropagation();
       kat.asleep = false;
+      kat.snap = null;
       const len = Math.hypot(kat.B.x - kat.A.x, kat.B.y - kat.A.y) || 1;
       kat.drag = { id: e.pointerId, t, fromX: p.x, fromY: p.y, toX: p.x, toY: p.y, ux: (kat.B.x - kat.A.x) / len, uy: (kat.B.y - kat.A.y) / len };
       try {
@@ -734,6 +868,15 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
       if (kat?.drag && kat.drag.id === e.pointerId) {
         kat.drag = null;
         room.style.cursor = '';
+        // Lâché au-dessus du support : il retourne à sa place.
+        if (nearStand()) {
+          kat.snap = {
+            t: 0,
+            x: (kat.A.x + kat.B.x) / 2,
+            y: (kat.A.y + kat.B.y) / 2,
+            a: Math.atan2(kat.B.y - kat.A.y, kat.B.x - kat.A.x),
+          };
+        }
       }
     };
     room.addEventListener('pointerdown', onDown, true);
@@ -783,6 +926,8 @@ export default function KatanaScene({ roomRef, floorRef, resetKey, onCut }: Kata
       room.removeEventListener('pointercancel', onUp);
       room.style.cursor = '';
       app.destroy(true, { children: true });
+      potArt?.destroy();
+      potArt = null;
     };
   }, [roomRef, floorRef]);
 
