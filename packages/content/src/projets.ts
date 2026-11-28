@@ -8,17 +8,36 @@ export const projets: Projet[] = [
     categorie: 'e5',
     code: 'E5',
     badge: 'E5 · Production réelle',
-    titre: 'Automatisation Intune et Power Automate',
-    meta: 'Intune · Power Automate · PowerShell',
-    resume: "Déploiement de configurations et d'un script de nettoyage des dossiers temporaires sur le parc WAAT.",
-    contexte: [`${AFAIRE} Entreprise, environnement, problème rencontré.`],
-    besoins: [`${AFAIRE} Besoin et cahier des charges.`],
-    etapes: [],
-    noteEtapes: `${AFAIRE} Étapes, schéma, captures d'écran, configurations.`,
-    outils: ['Intune', 'Power Automate', 'PowerShell', 'Microsoft Forms'],
-    resultat: `${AFAIRE} Résultat obtenu.`,
+    titre: 'Automatisation Intune',
+    meta: 'Intune · PowerShell',
+    resume: 'Déploiement via Intune d’un script de nettoyage des dossiers temporaires sur le parc WAAT.',
+    contexte: [
+      'Je devais vider régulièrement les fichiers inutiles des postes avec l’outil de nettoyage de disque de Windows (Cleanmgr).',
+      'J’ai d’abord essayé de lancer Cleanmgr automatiquement.',
+    ],
+    besoins: [],
+    etapes: [
+      {
+        titre: 'Premier script',
+        texte: 'J’ai d’abord créé un script qui lançait la commande Cleanmgr automatiquement, en vain.',
+      },
+      {
+        titre: 'Cibler directement les dossiers',
+        texte: 'J’ai donc ciblé directement les dossiers à vider dans le script.',
+      },
+      {
+        titre: 'Exécution automatique via Intune',
+        texte: 'Le script est déployé via Intune, qui l’exécute automatiquement toutes les semaines.',
+      },
+      {
+        titre: 'Tests et déploiement',
+        texte:
+          'Je l’ai testé en local sur mon PC, puis en POC sur quelques postes. Après vérification et validation, je l’ai déployé à l’ensemble des collaborateurs de l’entreprise.',
+      },
+    ],
+    outils: ['Intune', 'Claude', 'PowerShell'],
+    resultat: 'Moins de demandes au support et des disques allégés.',
     competences: [
-      { titre: 'Gérer le patrimoine informatique', texte: `${AFAIRE} Lien avec le référentiel.` },
       { titre: 'Mettre à disposition un service', texte: `${AFAIRE} Lien avec le référentiel.` },
     ],
     documents: [{ label: '[À REMPLIR : documentation PDF]' }],

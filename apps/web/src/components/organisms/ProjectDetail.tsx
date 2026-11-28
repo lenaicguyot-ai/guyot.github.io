@@ -15,6 +15,7 @@ const ancre = (categorie: Projet['categorie']) => (categorie === 'atelier' ? 'at
 /** Fiche détaillée d'une épreuve ou d'un atelier, découpée en cases. */
 export function ProjectDetail({ projet }: { projet: Projet }) {
   const retour = ancre(projet.categorie);
+  const aBesoin = projet.besoins.length > 0 || !!projet.contraintes;
 
   return (
     <article className="px-4 pt-gutter md:px-page">
@@ -43,13 +44,14 @@ export function ProjectDetail({ projet }: { projet: Projet }) {
           <section>
             <SectionTitle number="01" title="Le contexte" />
             <Reveal stagger className="grid gap-gutter md:grid-cols-2">
-              <Panel title="Contexte">
+              <Panel title="Contexte" className={aBesoin ? undefined : 'md:col-span-2'}>
                 {projet.contexte.map((c) => (
                   <p key={c} className="text-body text-ink">
                     <RichText text={c} />
                   </p>
                 ))}
               </Panel>
+              {aBesoin && (
               <Panel title="Besoin">
                 {projet.besoins.length > 1 ? (
                   <TagList items={projet.besoins} />
@@ -67,6 +69,7 @@ export function ProjectDetail({ projet }: { projet: Projet }) {
                   </p>
                 )}
               </Panel>
+              )}
             </Reveal>
           </section>
 
