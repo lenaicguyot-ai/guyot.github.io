@@ -34,7 +34,7 @@ portfolio-react/
 
 Tout le contenu est dans `packages/content/src/` :
 
-- `profil.ts` : présentation, parcours, BTS, entreprise, compétences, école, certifications
+- `profil.ts` : présentation, parcours, BTS, entreprise, compétences
 - `projets.ts` : fiches E5, E6 et ateliers (contexte, étapes, commandes, résultat)
 - `veille.ts` : veille et article sur les fuites de données
 - `synthese.ts` : tableau de synthèse E5 (une croix = numéro de colonne dans `x(...)`)
