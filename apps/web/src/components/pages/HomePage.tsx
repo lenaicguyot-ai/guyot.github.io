@@ -5,7 +5,6 @@ import { AtelierSection } from '../organisms/AtelierSection';
 import { BtsSection } from '../organisms/BtsSection';
 import { CandidatSection } from '../organisms/CandidatSection';
 import { ContactSection } from '../organisms/ContactSection';
-import { EcoleSection } from '../organisms/EcoleSection';
 import { EntrepriseSection } from '../organisms/EntrepriseSection';
 import { EpreuvesSection } from '../organisms/EpreuvesSection';
 import { Hero } from '../organisms/Hero';
@@ -34,7 +33,6 @@ export function HomePage() {
       <CandidatSection />
       <BtsSection />
       <EntrepriseSection />
-      <EcoleSection />
       <EpreuvesSection />
       <AtelierSection />
       <VeilleSection />
