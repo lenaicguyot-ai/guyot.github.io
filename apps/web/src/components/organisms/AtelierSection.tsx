@@ -5,7 +5,7 @@ import { SectionLayout } from '../templates/SectionLayout';
 export function AtelierSection() {
   const ateliers = projets.filter((p) => p.categorie === 'atelier');
   return (
-    <SectionLayout id="atelier" number="06" title="Atelier pro" subtitle="Projets réalisés à l'école, H3 Hitema">
+    <SectionLayout id="atelier" number="05" title="Atelier pro" subtitle="Projets réalisés à l'école, H3 Hitema">
       <div className="grid gap-gutter sm:grid-cols-2">
         {ateliers.map((p) => (
           <ChapterTile

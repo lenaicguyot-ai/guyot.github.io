@@ -102,6 +102,7 @@ export function ProjectDetail({ projet }: { projet: Projet }) {
               <Panel title="Outils">
                 {projet.outils.length > 0 ? <TagList items={projet.outils} /> : <RichText text="[À REMPLIR : outils utilisés]" />}
               </Panel>
+              {projet.documents.length > 0 && (
               <Panel title="Documents" variant="halftone">
                 <ul className="flex flex-col gap-2 text-body">
                   {projet.documents.map((d) => (
@@ -117,6 +118,7 @@ export function ProjectDetail({ projet }: { projet: Projet }) {
                   ))}
                 </ul>
               </Panel>
+              )}
               {projet.competences.length > 0 ? (
                 projet.competences.map((c) => (
                   <Panel key={c.titre} title={c.titre}>

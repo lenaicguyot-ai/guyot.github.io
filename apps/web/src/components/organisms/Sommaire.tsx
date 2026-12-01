@@ -7,14 +7,13 @@ const CHAPITRES = [
   { id: 'candidat', titre: 'Présentation du candidat' },
   { id: 'bts', titre: 'Le BTS SIO' },
   { id: 'entreprise', titre: 'Entreprise & rôle' },
-  { id: 'ecole', titre: 'École & certifications' },
   { id: 'epreuves', titre: 'Épreuves' },
   { id: 'atelier', titre: 'Atelier professionnel' },
   { id: 'veille', titre: 'Veille technologique & juridique' },
   { id: 'contact', titre: 'Travaillons ensemble' },
 ];
 
-/** « Mon portfolio » : les huit chapitres de la trame en cases numérotées, chacune mène à sa section. */
+/** « Mon portfolio » : les sept chapitres de la trame en cases numérotées, chacune mène à sa section. */
 export function Sommaire() {
   const scrollTo = useScrollToSection();
   return (

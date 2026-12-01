@@ -19,7 +19,7 @@ export function EpreuvesSection() {
   const liste = projets.filter((p) => p.categorie !== 'atelier' && (filtre === 'tous' || p.categorie === filtre));
 
   return (
-    <SectionLayout id="epreuves" number="05" title="Mes épreuves" subtitle="E5 : support et mise à disposition · E6 : administration des systèmes et des réseaux">
+    <SectionLayout id="epreuves" number="04" title="Mes épreuves" subtitle="E5 : support et mise à disposition · E6 : administration des systèmes et des réseaux">
       <div className="mb-6 flex flex-wrap items-center gap-gutter">
         <div role="group" aria-label="Filtrer les épreuves" className="flex gap-gutter">
           {FILTRES.map((f) => (
