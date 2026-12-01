@@ -7,10 +7,11 @@ export const projets: Projet[] = [
     slug: 'e5-intune',
     categorie: 'e5',
     code: 'E5',
-    badge: 'E5 · Production réelle',
+    badge: 'E5 · En entreprise · WAAT',
     titre: 'Automatisation Intune',
-    meta: 'Intune · PowerShell',
-    resume: 'Déploiement via Intune d’un script de nettoyage des dossiers temporaires sur le parc WAAT.',
+    meta: 'Réalisé en entreprise · Intune · PowerShell',
+    resume: 'Réalisé en entreprise chez WAAT : déploiement via Intune d’un script de nettoyage des dossiers temporaires sur le parc.',
+    lead: 'Projet réalisé en entreprise, pendant mon alternance chez WAAT, sur le parc réel des collaborateurs.',
     contexte: [
       'Je devais vider régulièrement les fichiers inutiles des postes avec l’outil de nettoyage de disque de Windows (Cleanmgr).',
       'J’ai d’abord essayé de lancer Cleanmgr automatiquement.',
@@ -38,9 +39,13 @@ export const projets: Projet[] = [
     outils: ['Intune', 'Claude', 'PowerShell'],
     resultat: 'Moins de demandes au support et des disques allégés.',
     competences: [
-      { titre: 'Mettre à disposition un service', texte: `${AFAIRE} Lien avec le référentiel.` },
+      {
+        titre: 'Mettre à disposition un service',
+        texte:
+          'Déploiement automatisé via Intune d’un script de nettoyage sur tout le parc, testé en local puis en POC avant la mise en production pour tous les collaborateurs.',
+      },
     ],
-    documents: [{ label: '[À REMPLIR : documentation PDF]' }],
+    documents: [],
   },
   {
     slug: 'e6-reseau',
@@ -63,10 +68,11 @@ export const projets: Projet[] = [
     slug: 'e6-systeme',
     categorie: 'e6',
     code: 'E6',
-    badge: 'E6 · Fiche de situation 2',
+    badge: 'E6 · Fiche de situation 2 · À l’école',
     titre: 'Système',
-    meta: 'Fiche de situation 2',
-    resume: `${AFAIRE} Contexte, besoin, solution, outils, résultat.`,
+    meta: 'Réalisé à l’école · Fiche de situation 2',
+    resume: `Réalisé à l’école (H3 Hitema). ${AFAIRE} Contexte, besoin, solution, outils, résultat.`,
+    lead: 'Projet réalisé à l’école, à H3 Hitema.',
     contexte: [`${AFAIRE} Entreprise, environnement, problème rencontré.`],
     besoins: [`${AFAIRE} Besoin et cahier des charges.`],
     etapes: [],
@@ -80,23 +86,38 @@ export const projets: Projet[] = [
     slug: 'atelier-glpi',
     categorie: 'atelier',
     code: 'AP',
-    badge: 'Atelier pro · GLPI',
-    titre: 'Installation de GLPI sur Debian',
-    meta: 'Debian · Apache · MySQL · PHP',
+    badge: 'Atelier pro · À l’école',
+    titre: 'Serveur GLPI complet',
+    meta: 'École · GLPI · MariaDB · PHP · Webmin',
     resume:
-      'Déploiement de GLPI sur un serveur Debian avec une pile LAMP : base de données, configuration et sécurisation.',
-    lead: 'Mise en place d’un outil de gestion de parc et de helpdesk sur un serveur Linux, avec une pile LAMP (Linux, Apache, MySQL, PHP).',
+      'Installation et configuration d’un serveur GLPI sur Debian (pile LAMP), administré avec Webmin, avec le ticketing configuré pour gérer les demandes d’assistance.',
+    lead: 'Projet réalisé à l’école : mise en place d’un serveur de gestion de parc et de helpdesk sur Debian, avec une pile LAMP (Linux, Apache, MariaDB, PHP), une administration web via Webmin et un ticketing prêt à l’emploi.',
     contexte: [
       "Dans le cadre de l'atelier professionnel du BTS SIO option SISR à H3 Hitema, l'objectif était de déployer un serveur de gestion de parc informatique. GLPI (Gestionnaire Libre de Parc Informatique) est un logiciel libre utilisé en entreprise pour inventorier le matériel et les logiciels et pour gérer les demandes d'assistance (tickets).",
       "C'est aussi l'outil que j'utilise en alternance chez WAAT pour traiter les demandes : ce projet m'a permis de comprendre son fonctionnement côté serveur.",
     ],
-    besoins: ['Serveur Debian', 'Pile LAMP', 'Base de données dédiée', 'Accès par navigateur', 'Comptes par défaut sécurisés'],
+    besoins: [
+      'Serveur Debian',
+      'Pile LAMP',
+      'Base de données dédiée',
+      'Administration web (Webmin)',
+      'Accès par navigateur',
+      'Ticketing opérationnel',
+      'Comptes par défaut sécurisés',
+    ],
     contraintes: 'Utiliser uniquement des logiciels libres et documenter chaque étape pour pouvoir refaire l’installation.',
     etapes: [
       {
         titre: 'Préparer le serveur Debian',
         texte: 'Mise à jour du système et adresse IP fixe. [À REMPLIR : version de Debian, IP du serveur]',
         code: 'apt update && apt upgrade -y',
+      },
+      {
+        titre: 'Installer Webmin',
+        texte:
+          'Webmin est une interface web d’administration du serveur : services, utilisateurs, paquets et journaux se gèrent depuis un navigateur. Ajout du dépôt officiel, installation, puis accès sur le port 10000 en HTTPS.',
+        code:
+          'curl -o setup-repos.sh https://raw.githubusercontent.com/webmin/webmin/master/setup-repos.sh\nsh setup-repos.sh\napt install webmin --install-recommends -y\n\n# Accès : https://<IP-du-serveur>:10000',
       },
       {
         titre: 'Installer la pile LAMP',
@@ -125,15 +146,26 @@ export const projets: Projet[] = [
         titre: 'Sécuriser',
         texte:
           'Changement des mots de passe des comptes par défaut (glpi, tech, normal, post-only) et suppression du fichier d’installation.',
+        code: 'rm /var/www/glpi/install/install.php',
+      },
+      {
+        titre: 'Configurer le ticketing',
+        texte:
+          'Création des catégories de tickets, des utilisateurs et des groupes de techniciens, attribution des profils (self-service pour les utilisateurs, technicien pour le support), puis création et suivi de tickets de test : ouverture, attribution, traitement et clôture. [À REMPLIR : catégories et groupes créés]',
       },
     ],
-    noteEtapes: '[À REMPLIR : captures de l’assistant et de la page d’accueil de GLPI]',
-    outils: ['Debian', 'Apache', 'MySQL / MariaDB', 'PHP', 'GLPI', 'Ligne de commande'],
-    resultat: 'GLPI est accessible depuis un navigateur et prêt à recevoir l’inventaire du parc et les tickets des utilisateurs.',
+    noteEtapes: '[À REMPLIR : captures de Webmin, de l’assistant GLPI et d’un ticket de test]',
+    outils: ['Debian', 'Apache', 'MariaDB', 'PHP', 'GLPI', 'Webmin', 'Ligne de commande'],
+    resultat:
+      'GLPI est accessible depuis un navigateur, le serveur s’administre via Webmin et le ticketing permet de créer, attribuer et suivre les demandes d’assistance.',
     competences: [
       {
         titre: 'Gérer le patrimoine informatique',
         texte: 'Mise en place d’un outil pour recenser les ressources numériques. Habilitations : comptes et profils GLPI.',
+      },
+      {
+        titre: 'Répondre aux demandes d’assistance',
+        texte: 'Configuration du ticketing GLPI pour collecter, suivre et orienter les demandes des utilisateurs.',
       },
       {
         titre: 'Mettre à disposition un service',

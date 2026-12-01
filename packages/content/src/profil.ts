@@ -1,4 +1,4 @@
-import type { Bloc, EtapeParcours, GroupeCompetences } from './types';
+import type { EtapeParcours, GroupeCompetences } from './types';
 
 export const profil = {
   prenom: 'Lénaïc',
@@ -32,25 +32,54 @@ export const experience: EtapeParcours[] = [
   { periode: '2023', titre: 'Stage · Equinix · machine virtuelle, réseau, programmation' },
 ];
 
+/** Section « $ man bts-sio-sisr » : six blocs façon page de manuel (titres « // »). */
 export const bts = {
-  intro:
-    "Le BTS Services Informatiques aux Organisations forme en deux ans des techniciens qui installent, administrent et sécurisent les ressources informatiques d'une organisation.",
-  options: [
-    {
-      titre: 'SISR · mon option',
-      texte:
-        "Solutions d'Infrastructure, Systèmes et Réseaux : serveurs, réseaux, sécurité et support utilisateurs.",
-    },
-    {
-      titre: 'SLAM',
-      texte: "Solutions Logicielles et Applications Métiers : développement et maintenance d'applications.",
-    },
-  ] satisfies Bloc[],
+  commande: 'man bts-sio-sisr',
   blocs: [
-    { titre: 'Bloc 1', texte: 'Support et mise à disposition de services informatiques. Épreuve E5.' },
-    { titre: 'Bloc 2', texte: 'Administration des systèmes et des réseaux. Épreuve E6.' },
-    { titre: 'Bloc 3', texte: 'Cybersécurité des services informatiques.' },
-  ] satisfies Bloc[],
+    {
+      titre: 'Qu’est-ce que le BTS SIO ?',
+      texte:
+        "Le BTS Services Informatiques aux Organisations est une formation bac+2 en deux ans. Elle prépare aux métiers de l'administration des systèmes et des réseaux (option SISR) ou du développement d'applications (option SLAM). Le diplôme permet d'entrer directement dans la vie active ou de poursuivre ses études en informatique, en Bachelor par exemple.",
+    },
+    {
+      titre: 'Option SISR',
+      texte:
+        "Solutions d'Infrastructure, Systèmes et Réseaux : l'option qui forme à concevoir, installer, maintenir et sécuriser les infrastructures réseau, les serveurs et les postes de travail d'une organisation. Les métiers visés :",
+      liste: [
+        'Technicien systèmes et réseaux',
+        'Administrateur systèmes et réseaux',
+        'Technicien infrastructure',
+        'Support systèmes et réseaux',
+        'Pilote d’exploitation',
+        'Informaticien support et déploiement',
+      ],
+    },
+    {
+      titre: 'H3 Hitema — Paris 15e',
+      texte:
+        "École d'informatique créée en 2005, qui propose des formations en alternance du post-bac au bac+5 : BTS SIO, Bachelors et Mastères en développement, systèmes, réseaux, cloud et cybersécurité. Son campus se trouve près de Montparnasse. J'y suis en alternance avec un rythme de 2 jours à l'école et 3 jours en entreprise, et j'y réalise mes ateliers professionnels (GLPI, réseau et routage Cisco).",
+    },
+  ],
+  epreuves: [
+    {
+      titre: 'Épreuve E5 — Portfolio professionnel',
+      sousTitre: 'Présentation du portfolio numérique',
+      texte:
+        "L'épreuve E5 consiste en la constitution et la présentation d'un portfolio numérique retraçant le parcours de l'étudiant tout au long de sa formation. Il documente les compétences acquises, les projets réalisés en école et en alternance, les certifications obtenues ainsi que la démarche de veille technologique. Le jury évalue la capacité à valoriser son parcours, à structurer une présentation professionnelle et à justifier les choix techniques effectués.",
+    },
+    {
+      titre: 'Épreuve E6 — Administration des systèmes et des réseaux',
+      sousTitre: 'Situations professionnelles en infrastructure SISR',
+      texte:
+        "L'épreuve E6 évalue les compétences en administration des systèmes et des réseaux. L'étudiant présente à l'oral des situations professionnelles issues de son alternance ou de ses travaux en formation, formalisées sous forme de fiches projet. Sont évalués : l'installation et la configuration de serveurs et équipements réseau, la gestion des utilisateurs et des droits d'accès, la mise en place de services (DNS, DHCP, VPN, supervision), ainsi que la documentation technique produite.",
+    },
+    {
+      titre: 'Épreuve E7 — Cybersécurité des services informatiques',
+      sousTitre: 'Protection et sécurisation des infrastructures SI',
+      texte:
+        "Elle porte sur l'analyse des risques et des vulnérabilités, les politiques de sécurité (pare-feu, segmentation, chiffrement, sauvegardes), la réponse aux incidents, la conformité (ANSSI, RGPD) et la sensibilisation des utilisateurs.",
+    },
+  ],
 };
 
 export const entreprise = {
@@ -62,6 +91,45 @@ export const entreprise = {
     "J'assure également la gestion du parc informatique (ordinateurs, téléphones mobiles et lignes téléphoniques).",
     "Je contribue à l'automatisation des tâches de support à l'aide de scripts, que je déploie via Intune.",
   ],
+};
+
+/** Bloc « // ALTERNANCE — WAAT | dates » : une carte par mission réalisée en entreprise. */
+export const missionsAlternance = {
+  intitule: 'Alternance 1re et 2e année',
+  entreprise: 'WAAT',
+  periode: '2025 → 2027',
+  missions: [
+    {
+      titre: 'Comptes et droits d’accès',
+      texte: 'Création et gestion des comptes utilisateurs et de leurs droits d’accès (Microsoft 365, Entra ID, SharePoint).',
+      tags: ['Entra ID', 'Microsoft 365', 'SharePoint'],
+    },
+    {
+      titre: 'Support utilisateurs',
+      texte: 'Collecte, suivi et traitement des demandes d’assistance de niveau 0 à 1 sous forme de tickets.',
+      tags: ['GLPI', 'Support N0-N1'],
+    },
+    {
+      titre: 'Préparation de postes',
+      texte: 'Préparation et déploiement des postes des nouveaux salariés via Intune.',
+      tags: ['Intune', 'Windows'],
+    },
+    {
+      titre: 'Gestion du parc',
+      texte: 'Suivi des ordinateurs, des téléphones mobiles et des lignes téléphoniques de l’entreprise.',
+      tags: ['Inventaire', 'Mobiles', 'Lignes'],
+    },
+    {
+      titre: 'Script de nettoyage Intune',
+      texte: 'Script PowerShell de nettoyage des dossiers temporaires, déployé chaque semaine sur tout le parc via Intune.',
+      tags: ['PowerShell', 'Intune'],
+    },
+    {
+      titre: 'Automatisation Power Automate',
+      texte: 'Automatisation d’un processus interne avec Power Automate et Microsoft Forms.',
+      tags: ['Power Automate', 'Microsoft Forms'],
+    },
+  ] satisfies Array<{ titre: string; texte: string; tags: string[] }>,
 };
 
 export const competences: GroupeCompetences[] = [
@@ -87,13 +155,3 @@ export const competences: GroupeCompetences[] = [
   },
 ];
 
-export const ecole = {
-  nom: 'H3 Hitema',
-  texte:
-    "École d'informatique en alternance, à deux pas de Montparnasse (Paris). Rythme : 2 jours à l'école, 3 jours en entreprise. Ateliers professionnels : GLPI, réseau Cisco (VLAN) et routage Cisco.",
-};
-
-export const certifications = {
-  intro: 'Parcours de certification en préparation. Aucune certification obtenue pour le moment.',
-  liste: ['Cisco CCNA', 'NDG Linux Essentials', 'MOOC RGPD CNIL', 'SecNumacadémie ANSSI'],
-};
