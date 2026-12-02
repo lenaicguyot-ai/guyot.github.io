@@ -10,7 +10,7 @@ const { article } = veille;
 
 export function VeilleSection() {
   return (
-    <SectionLayout id="veille" number="06" title={veille.titre} subtitle="Veille technologique et juridique">
+    <SectionLayout id="veille" number="05" title={veille.titre} subtitle="Veille technologique et juridique">
       <Reveal stagger className="grid gap-gutter md:grid-cols-2">
         <Panel title="Thème">
           <p className="text-subtitle text-ink">{veille.theme}</p>

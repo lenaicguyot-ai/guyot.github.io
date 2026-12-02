@@ -1,11 +1,17 @@
 import { projets } from '@portfolio/content';
+import { ButtonRoute } from '../atoms/Button';
 import { ChapterTile } from '../molecules/ChapterTile';
 import { SectionLayout } from '../templates/SectionLayout';
 
 export function AtelierSection() {
-  const ateliers = projets.filter((p) => p.categorie === 'atelier');
+  const ateliers = projets.filter((p) => p.categorie === 'atelier' || p.categorie === 'e5');
   return (
-    <SectionLayout id="atelier" number="05" title="Atelier pro" subtitle="Projets réalisés à l'école, H3 Hitema">
+    <SectionLayout id="atelier" number="04" title="Mes projets" subtitle="Réalisés en entreprise chez WAAT et à l'école, H3 Hitema">
+      <div className="mb-6 flex">
+        <ButtonRoute to="/tableau-synthese" variant="primary" className="sm:ml-auto">
+          Voir le tableau de synthèse
+        </ButtonRoute>
+      </div>
       <div className="grid gap-gutter sm:grid-cols-2">
         {ateliers.map((p) => (
           <ChapterTile

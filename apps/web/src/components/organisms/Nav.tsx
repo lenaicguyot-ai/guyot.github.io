@@ -8,8 +8,7 @@ import { useScrollToSection } from '../../hooks/useScrollToSection';
 
 export const NAV_ITEMS = [
   { id: 'accueil', label: 'Accueil' },
-  { id: 'epreuves', label: 'Épreuves' },
-  { id: 'atelier', label: 'Atelier pro' },
+  { id: 'atelier', label: 'Projets' },
   { id: 'veille', label: 'Veille' },
   { id: 'contact', label: 'Contact' },
 ];

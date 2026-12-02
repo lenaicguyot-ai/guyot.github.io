@@ -16,12 +16,6 @@ export function SynthesisTable() {
           <dd className="inline">{enteteSynthese.nom}</dd>
         </div>
         <div>
-          <dt className="inline font-bold">N° candidat : </dt>
-          <dd className="inline">
-            <RichText text={enteteSynthese.numeroCandidat} />
-          </dd>
-        </div>
-        <div>
           <dt className="inline font-bold">Centre de formation : </dt>
           <dd className="inline">{enteteSynthese.centre}</dd>
         </div>

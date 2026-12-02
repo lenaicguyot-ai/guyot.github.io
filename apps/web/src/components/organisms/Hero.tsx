@@ -56,8 +56,8 @@ export function Hero() {
             </h1>
             <p className="max-w-[30ch] text-subtitle text-ink">{profil.accroche}</p>
             <div className="mt-auto flex flex-wrap gap-gutter pt-2">
-              <Button variant="primary" onClick={() => scrollTo('epreuves')}>
-                Voir mes épreuves
+              <Button variant="primary" onClick={() => scrollTo('atelier')}>
+                Voir mes projets
               </Button>
               <ButtonLink href={CV_URL} target="_blank" rel="noopener">
                 Télécharger mon CV

@@ -10,7 +10,7 @@ import { SectionTitle } from '../molecules/SectionTitle';
 import { StepItem } from '../molecules/StepItem';
 import { TagList } from '../molecules/TagList';
 
-const ancre = (categorie: Projet['categorie']) => (categorie === 'atelier' ? 'atelier' : 'epreuves');
+const ancre = (_categorie: Projet['categorie']) => 'atelier';
 
 /** Fiche détaillée d'une épreuve ou d'un atelier, découpée en cases. */
 export function ProjectDetail({ projet }: { projet: Projet }) {
