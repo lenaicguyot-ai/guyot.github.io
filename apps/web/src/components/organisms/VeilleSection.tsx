@@ -1,4 +1,5 @@
 import { veille } from '@portfolio/content';
+import { LeakArt } from '../atoms/Illustrations';
 import { Reveal } from '../atoms/Reveal';
 import { RichText } from '../atoms/RichText';
 import { Tag } from '../atoms/Tag';
@@ -11,10 +12,16 @@ const { article } = veille;
 export function VeilleSection() {
   return (
     <SectionLayout id="veille" number="05" title={veille.titre} subtitle="Veille technologique et juridique">
-      <Reveal stagger className="grid gap-gutter md:grid-cols-2 md:items-start">
-        <Panel title="Thème">
-          <p className="text-subtitle text-ink">{veille.theme}</p>
-        </Panel>
+      <Reveal stagger className="grid gap-gutter md:grid-cols-2">
+        {/* Colonne de gauche : la case Thème (à sa taille) puis un dessin qui occupe le reste de la hauteur. */}
+        <div className="flex flex-col gap-gutter">
+          <Panel title="Thème">
+            <p className="text-subtitle text-ink">{veille.theme}</p>
+          </Panel>
+          <Panel variant="paper" className="hidden flex-1 overflow-hidden md:flex" bodyClassName="p-0">
+            <LeakArt className="min-h-[200px] w-full flex-1" />
+          </Panel>
+        </div>
         <Panel title="Sources et méthode">
           <p className="text-body text-ink">
             <RichText text={veille.sources} />
