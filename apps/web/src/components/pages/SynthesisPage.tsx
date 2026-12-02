@@ -18,8 +18,8 @@ export function SynthesisPage() {
             <Button variant="primary" onClick={() => window.print()}>
               Imprimer ou enregistrer en PDF
             </Button>
-            <ButtonRoute to="/" state={{ scrollTo: 'epreuves' }}>
-              ← Retour aux épreuves
+            <ButtonRoute to="/" state={{ scrollTo: 'atelier' }}>
+              ← Retour aux projets
             </ButtonRoute>
           </div>
         </div>

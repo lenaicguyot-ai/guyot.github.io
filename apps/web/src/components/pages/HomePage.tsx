@@ -6,12 +6,11 @@ import { BtsSection } from '../organisms/BtsSection';
 import { CandidatSection } from '../organisms/CandidatSection';
 import { ContactSection } from '../organisms/ContactSection';
 import { EntrepriseSection } from '../organisms/EntrepriseSection';
-import { EpreuvesSection } from '../organisms/EpreuvesSection';
 import { Hero } from '../organisms/Hero';
 import { Sommaire } from '../organisms/Sommaire';
 import { VeilleSection } from '../organisms/VeilleSection';
 
-/** Page d'accueil, dans l'ordre de la trame de l'école : Accueil, Épreuves, Atelier pro, Veille. */
+/** Page d'accueil, dans l'ordre de la trame de l'école : Accueil, Projets, Veille. */
 export function HomePage() {
   useDocumentTitle();
   const location = useLocation();
@@ -33,7 +32,6 @@ export function HomePage() {
       <CandidatSection />
       <BtsSection />
       <EntrepriseSection />
-      <EpreuvesSection />
       <AtelierSection />
       <VeilleSection />
       <ContactSection />
