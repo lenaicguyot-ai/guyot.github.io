@@ -9,7 +9,19 @@ export function Timeline({ title, items }: { title: string; items: EtapeParcours
         {items.map((item) => (
           <li key={item.periode + item.titre} className="grid grid-cols-[88px_minmax(0,1fr)] gap-gutter text-body">
             <span className="font-bold text-coral-text">{item.periode}</span>
-            <span className="text-ink">{item.titre}</span>
+            <div className="flex flex-col gap-1">
+              <span className="text-ink">{item.titre}</span>
+              {item.details && (
+                <ul className="flex flex-col gap-1 text-ink-soft">
+                  {item.details.map((d) => (
+                    <li key={d} className="flex gap-2">
+                      <span className="text-coral-text">›</span>
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </li>
         ))}
       </ul>
