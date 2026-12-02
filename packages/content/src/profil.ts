@@ -23,13 +23,47 @@ export const profil = {
 
 export const formation: EtapeParcours[] = [
   { periode: '2025-2027', titre: 'BTS SIO SISR, en alternance · H3 Hitema' },
-  { periode: '2021-2024', titre: 'Bac pro Systèmes numériques (obtenu)' },
+  { periode: '2021-2024', titre: 'Bac pro Systèmes numériques (obtenu) · Lycée Christophe Colomb, Sucy-en-Brie' },
 ];
 
 export const experience: EtapeParcours[] = [
-  { periode: '2025-2027', titre: 'Alternance · WAAT · support et gestion de parc' },
-  { periode: '2024', titre: 'Stage · WAAT · technicien support' },
-  { periode: '2023', titre: 'Stage · Equinix · machine virtuelle, réseau, programmation' },
+  {
+    periode: '2025-2027',
+    titre: 'Alternance · WAAT · support et gestion de parc',
+    details: [
+      "Support informatique utilisateurs de niveau 0 à 1, notamment la gestion des droits d'accès et des comptes SharePoint et Entra ID.",
+      'Gestion du parc informatique : ordinateurs, téléphones mobiles et lignes téléphoniques.',
+      "Automatisation des tâches de support à l'aide de scripts déployés via Intune.",
+    ],
+  },
+  {
+    periode: '2025',
+    titre: 'Service civique · École maternelle (94) · janvier à juillet',
+    details: ['Activités éducatives et pédagogiques, assistance aux enseignants, accompagnement des sorties scolaires.'],
+  },
+  {
+    periode: '2024',
+    titre: 'CDD · WAAT · juillet',
+    details: ['Création de comptes Microsoft.', 'Gestion du parc informatique (Entra, Intune, Sellsy, GLPI).'],
+  },
+  {
+    periode: '2023-2024',
+    titre: 'Stage · WAAT · technicien support (2 mois)',
+    details: [
+      'Gestion du parc informatique, mise à jour des ordinateurs.',
+      'Préparation de PC pour les nouveaux salariés : installation, configuration des logiciels, nouveaux codes.',
+    ],
+  },
+  {
+    periode: '2022-2023',
+    titre: 'Stage · Equinix (2 mois)',
+    details: ['Machine virtuelle : création d’une fenêtre pour interagir avec des sondes de température. Réseau et programmation.'],
+  },
+  {
+    periode: '2021-2022',
+    titre: 'Palais des Congrès de Paris',
+    details: ['Accompagnement des techniciens sur site.'],
+  },
 ];
 
 /** Section « Le BTS SIO » : présentation, option, école et épreuves. */

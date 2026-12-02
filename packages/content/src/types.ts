@@ -53,6 +53,8 @@ export interface GroupeCompetences {
 export interface EtapeParcours {
   periode: string;
   titre: string;
+  /** Détail facultatif affiché sous l'intitulé (missions). */
+  details?: string[];
 }
 
 export interface ArticleVeille {

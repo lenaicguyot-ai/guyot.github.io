@@ -1,11 +1,29 @@
 import type { ArticleVeille, ItemVeille } from './types';
 
 export const veille = {
-  titre: 'Ma veille : fuites de données et alertes',
+  titre: 'Fuites de données : surveiller pour mieux protéger',
   theme: 'Fuites de données dans le monde et lien avec le RGPD.',
   sources:
-    'Je fais ma veille sur LinkedIn, où je suis les fuites de données et les alertes de sécurité : publications d’experts en cybersécurité, annonces de fuites, alertes sur les vulnérabilités et retours d’expérience. [À REMPLIR : comptes ou pages suivis, fréquence de consultation]',
-  fil: [{ date: '[À REMPLIR]', titre: '[À REMPLIR : titre de l’article ou de l’alerte]', source: 'source' }] as ItemVeille[],
+    'Je fais ma veille sur LinkedIn, où je suis les fuites de données et les alertes de sécurité : publications d’experts en cybersécurité, annonces de fuites, alertes sur les vulnérabilités et retours d’expérience. Je consulte ces publications 3 à 4 fois par semaine.',
+  /** Pages LinkedIn suivies pour la veille. */
+  pagesLinkedin: [
+    {
+      nom: 'ANSSI',
+      sujet: 'Agence nationale de la sécurité des systèmes d’information : alertes, guides et bonnes pratiques',
+      href: 'https://www.linkedin.com/company/anssi-fr',
+    },
+    {
+      nom: 'CNIL',
+      sujet: 'Commission nationale de l’informatique et des libertés : RGPD, sanctions et violations de données',
+      href: "https://www.linkedin.com/company/cnil---commission-nationale-de-l'informatique-et-des-libert-s",
+    },
+    {
+      nom: 'Cybermalveillance.gouv.fr',
+      sujet: 'Dispositif national d’assistance aux victimes : alertes sur les arnaques, failles et fuites',
+      href: 'https://www.linkedin.com/company/cybermalveillancegouvfr',
+    },
+  ],
+  fil: [] as ItemVeille[],
   article: {
     surtitre: 'De la veille à la pratique',
     titre: 'Prévenir les fuites de données, du poste de travail au cloud',

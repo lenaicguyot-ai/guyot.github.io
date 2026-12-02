@@ -1,7 +1,5 @@
 import type { Projet } from './types';
 
-const AFAIRE = '[À REMPLIR]';
-
 export const projets: Projet[] = [
   {
     slug: 'e5-intune',
@@ -48,41 +46,6 @@ export const projets: Projet[] = [
     documents: [],
   },
   {
-    slug: 'e6-reseau',
-    categorie: 'e6',
-    code: 'E6',
-    badge: 'E6 · Fiche de situation 1',
-    titre: 'Réseau',
-    meta: 'Fiche de situation 1',
-    resume: `${AFAIRE} Contexte, besoin, solution, outils, résultat.`,
-    contexte: [`${AFAIRE} Entreprise, environnement, problème rencontré.`],
-    besoins: [`${AFAIRE} Besoin et cahier des charges.`],
-    etapes: [],
-    noteEtapes: `${AFAIRE} Étapes, schéma, captures d'écran, configurations.`,
-    outils: [],
-    resultat: `${AFAIRE} Résultat obtenu.`,
-    competences: [],
-    documents: [{ label: '[À REMPLIR : documentation PDF]' }],
-  },
-  {
-    slug: 'e6-systeme',
-    categorie: 'e6',
-    code: 'E6',
-    badge: 'E6 · Fiche de situation 2 · À l’école',
-    titre: 'Système',
-    meta: 'Réalisé à l’école · Fiche de situation 2',
-    resume: `Réalisé à l’école (H3 Hitema). ${AFAIRE} Contexte, besoin, solution, outils, résultat.`,
-    lead: 'Projet réalisé à l’école, à H3 Hitema.',
-    contexte: [`${AFAIRE} Entreprise, environnement, problème rencontré.`],
-    besoins: [`${AFAIRE} Besoin et cahier des charges.`],
-    etapes: [],
-    noteEtapes: `${AFAIRE} Étapes, schéma, captures d'écran, configurations.`,
-    outils: [],
-    resultat: `${AFAIRE} Résultat obtenu.`,
-    competences: [],
-    documents: [{ label: '[À REMPLIR : documentation PDF]' }],
-  },
-  {
     slug: 'atelier-glpi',
     categorie: 'atelier',
     code: 'AP',
@@ -110,7 +73,7 @@ export const projets: Projet[] = [
     etapes: [
       {
         titre: 'Préparer le serveur Debian',
-        texte: 'Mise à jour du système et adresse IP fixe. [À REMPLIR : version de Debian, IP du serveur]',
+        texte: 'Mise à jour du système et adresse IP fixe.',
         code: 'apt update && apt upgrade -y',
       },
       {
@@ -129,7 +92,7 @@ export const projets: Projet[] = [
       {
         titre: 'Nommer le serveur',
         texte:
-          'Je donne au serveur un nom complet (FQDN) dans /etc/hostname, je l’associe à son adresse dans /etc/hosts, puis je le déclare à Apache avec un petit fichier de configuration pour éviter l’avertissement « could not reliably determine the server’s FQDN ». [À REMPLIR : nom de ton serveur]',
+          'Je donne au serveur un nom complet (FQDN) dans /etc/hostname, je l’associe à son adresse dans /etc/hosts, puis je le déclare à Apache avec un petit fichier de configuration pour éviter l’avertissement « could not reliably determine the server’s FQDN ».',
         code:
           'echo <nom-du-serveur> > /etc/hostname\nnano /etc/hosts\necho "ServerName <nom-du-serveur>" > /etc/apache2/conf-available/fqdn.conf\na2enconf fqdn',
       },
@@ -156,7 +119,7 @@ export const projets: Projet[] = [
       {
         titre: 'Télécharger et placer GLPI',
         texte:
-          'Je récupère l’archive officielle de GLPI sur GitHub, je l’extrais dans /var/www/, puis je donne les fichiers à www-data, l’utilisateur avec lequel Apache tourne. [À REMPLIR : version de GLPI]',
+          'Je récupère l’archive officielle de GLPI sur GitHub, je l’extrais dans /var/www/, puis je donne les fichiers à www-data, l’utilisateur avec lequel Apache tourne.',
         code:
           'wget https://github.com/glpi-project/glpi/releases/download/<version>/glpi-<version>.tgz\ntar -xzf glpi-<version>.tgz -C /var/www/\nchown -R www-data:www-data /var/www/glpi\nchmod -R 755 /var/www/glpi',
       },
@@ -181,7 +144,7 @@ export const projets: Projet[] = [
       {
         titre: 'Créer les utilisateurs et les profils',
         texte:
-          'Je crée des comptes de test avec des profils différents pour vérifier qui peut faire quoi : Super-Admin (tous les droits), Technicien (traite les tickets), Self-Service (crée et suit ses propres tickets) et Observateur (suit un ticket sans pouvoir agir). [À REMPLIR : noms de tes comptes de test]',
+          'Je crée des comptes de test avec des profils différents pour vérifier qui peut faire quoi : Super-Admin (tous les droits), Technicien (traite les tickets), Self-Service (crée et suit ses propres tickets) et Observateur (suit un ticket sans pouvoir agir).',
       },
       {
         titre: 'Tester un ticket de bout en bout',
@@ -196,7 +159,7 @@ export const projets: Projet[] = [
       {
         titre: 'Installer l’agent GLPI sur un poste',
         texte:
-          'L’agent GLPI est un petit programme installé sur l’ordinateur à inventorier. Sous Linux, je télécharge l’installeur depuis le dépôt officiel de l’agent sur GitHub, je le rends exécutable et je le lance. [À REMPLIR : version de l’agent, poste inventorié]',
+          'L’agent GLPI est un petit programme installé sur l’ordinateur à inventorier. Sous Linux, je télécharge l’installeur depuis le dépôt officiel de l’agent sur GitHub, je le rends exécutable et je le lance.',
         code: 'chmod +x glpi-agent-<version>-linux-installer.pl\n./glpi-agent-<version>-linux-installer.pl',
       },
       {
@@ -212,7 +175,6 @@ export const projets: Projet[] = [
           'Dans GLPI, menu Parc › Ordinateurs : le poste apparaît avec sa fiche remplie automatiquement (système, processeur, mémoire, disques, logiciels installés). Plus besoin de saisir les postes à la main.',
       },
     ],
-    noteEtapes: '[À REMPLIR : captures de Webmin, de l’assistant GLPI et d’un ticket de test et du poste inventorié]',
     outils: ['Debian', 'Apache', 'MariaDB', 'PHP', 'GLPI', 'Webmin', 'Agent GLPI', 'Ligne de commande'],
     resultat:
       'GLPI est accessible depuis un navigateur, le serveur s’administre via Webmin le ticketing permet de créer, attribuer et suivre les demandes d’assistance, et les postes remontent automatiquement dans le parc grâce à l’agent GLPI.',
@@ -230,7 +192,7 @@ export const projets: Projet[] = [
         texte: 'Déploiement d’un service web complet (serveur, base de données, application) et tests de fonctionnement.',
       },
     ],
-    documents: [{ label: '[À REMPLIR : procédure d’installation en PDF]' }],
+    documents: [],
   },
   {
     slug: 'atelier-vm-debian',
@@ -265,7 +227,7 @@ export const projets: Projet[] = [
       {
         titre: 'Créer la machine virtuelle',
         texte:
-          'Dans VMware : nouvelle machine virtuelle, choix de l’ISO, système invité « Debian 64 bits », puis allocation des ressources : processeur, mémoire vive et disque dur virtuel. [À REMPLIR : version de VMware, nombre de CPU, RAM, taille du disque]',
+          'Dans VMware : nouvelle machine virtuelle, choix de l’ISO, système invité « Debian 64 bits », puis allocation des ressources : processeur, mémoire vive et disque dur virtuel.',
       },
       {
         titre: 'Configurer la carte réseau',
@@ -280,7 +242,7 @@ export const projets: Projet[] = [
       {
         titre: 'Nommer la machine',
         texte:
-          'Je donne un nom à la machine (hostname), qui l’identifie sur le réseau. Je laisse le domaine vide : la VM ne fait partie d’aucun domaine pour l’instant. [À REMPLIR : nom choisi]',
+          'Je donne un nom à la machine (hostname), qui l’identifie sur le réseau. Je laisse le domaine vide : la VM ne fait partie d’aucun domaine pour l’instant.',
       },
       {
         titre: 'Créer les comptes',
@@ -317,15 +279,15 @@ export const projets: Projet[] = [
       {
         titre: 'Configurer une adresse IP fixe',
         texte:
-          'Un serveur doit garder la même adresse. En NAT, l’adresse est choisie dans le sous-réseau VMnet8 (visible dans l’éditeur de réseau virtuel de VMware) et la passerelle est l’adresse en .2 de ce réseau. Modification du fichier /etc/network/interfaces, puis redémarrage du réseau et test d’accès à Internet. Les valeurs ci-dessous sont des exemples. [À REMPLIR : sous-réseau VMnet8 et adresse IP de la VM]',
+          'Un serveur doit garder la même adresse. En NAT, l’adresse est choisie dans le sous-réseau VMnet8 (visible dans l’éditeur de réseau virtuel de VMware) et la passerelle est l’adresse en .2 de ce réseau. Modification du fichier /etc/network/interfaces, puis redémarrage du réseau et test d’accès à Internet.',
         code:
-          'nano /etc/network/interfaces\n\nauto ens33\niface ens33 inet static\n  address 192.168.80.50/24\n  gateway 192.168.80.2\n  dns-nameservers 8.8.8.8\n\nsystemctl restart networking\nip a\nping -c 4 debian.org',
+          'nano /etc/network/interfaces\n\nauto ens33\niface ens33 inet static\n  address <adresse-IP>/<masque>\n  gateway <passerelle>\n  dns-nameservers <serveur-DNS>\n\nsystemctl restart networking\nip a\nping -c 4 debian.org',
       },
       {
         titre: 'Accéder à la VM en SSH',
         texte:
           'Vérification que le service SSH tourne, puis connexion depuis l’ordinateur hôte (le seul à joindre directement la VM en NAT) pour administrer le serveur sans passer par la console VMware.',
-        code: 'systemctl status ssh\n\n# Depuis l’ordinateur hôte :\nssh <utilisateur>@192.168.80.50',
+        code: 'systemctl status ssh\n\n# Depuis l’ordinateur hôte :\nssh <utilisateur>@<adresse-IP-de-la-VM>',
       },
       {
         titre: 'Prendre un snapshot',
@@ -333,7 +295,6 @@ export const projets: Projet[] = [
           'Une fois le serveur prêt, création d’un snapshot (instantané) dans VMware : il permet de revenir à cet état propre si une installation se passe mal dans les ateliers suivants.',
       },
     ],
-    noteEtapes: '[À REMPLIR : captures de la création de la VM, de l’installation de Debian et de la connexion SSH]',
     outils: ['VMware', 'Debian 13', 'Linux', 'NAT', 'Ligne de commande', 'SSH', 'open-vm-tools'],
     resultat:
       'Une VM Debian 13 fonctionnelle, à jour, connectée à Internet en NAT, avec une adresse IP fixe, administrable à distance en SSH et sauvegardée par un snapshot, prête à recevoir des services.',
@@ -347,7 +308,7 @@ export const projets: Projet[] = [
         texte: 'Utilisation de la virtualisation pour optimiser les ressources matérielles et sauvegarde de l’état du serveur par snapshot.',
       },
     ],
-    documents: [{ label: '[À REMPLIR : procédure de création de la VM en PDF]' }],
+    documents: [],
   },
   {
     slug: 'atelier-cisco',
@@ -363,12 +324,10 @@ export const projets: Projet[] = [
       'Un réseau « à plat », où tous les postes sont dans le même réseau, pose des problèmes de sécurité et de performance : on le découpe en VLAN, puis on configure le routage pour que les réseaux communiquent.',
     ],
     besoins: ['Un VLAN par service', 'Plan d’adressage IP', 'Liaisons trunk', 'Routage inter-VLAN', 'Routage entre réseaux'],
-    contraintes: '[À REMPLIR : nombre de VLAN, de switchs et de routeurs, Packet Tracer ou matériel réel]',
     etapes: [
       {
         titre: 'Plan d’adressage',
-        texte: 'Un sous-réseau par VLAN. Les valeurs ci-dessous sont des exemples. [À REMPLIR : vos VLAN et adresses]',
-        code: 'VLAN 10  ADMIN  192.168.10.0/24  passerelle 192.168.10.254\nVLAN 20  USERS  192.168.20.0/24  passerelle 192.168.20.254',
+        texte: 'Un sous-réseau par VLAN, avec pour chacun une adresse réseau, un masque et une passerelle sur le routeur.',
       },
       {
         titre: 'Créer les VLAN',
@@ -383,12 +342,12 @@ export const projets: Projet[] = [
       {
         titre: 'Routage inter-VLAN',
         texte: 'Router-on-a-stick : une sous-interface par VLAN sur le routeur.',
-        code: 'interface gi0/0.10\n encapsulation dot1Q 10\n ip address 192.168.10.254 255.255.255.0',
+        code: 'interface gi0/0.10\n encapsulation dot1Q 10\n ip address <passerelle-du-VLAN> <masque>',
       },
       {
         titre: 'Routage statique',
         texte: 'Routes statiques vers les réseaux distants.',
-        code: 'ip route 192.168.30.0 255.255.255.0 10.0.0.2',
+        code: 'ip route <réseau-distant> <masque> <routeur-suivant>',
       },
       {
         titre: 'Tester',
@@ -396,7 +355,6 @@ export const projets: Projet[] = [
         code: 'show vlan brief\nshow interfaces trunk\nshow ip route',
       },
     ],
-    noteEtapes: '[À REMPLIR : schéma de la topologie et captures des tests]',
     outils: ['Cisco IOS', 'Switchs Cisco', 'Routeurs Cisco', 'VLAN', 'Trunk 802.1Q', 'Routage statique', 'IPv4'],
     resultat:
       'Le réseau est découpé par service, les postes communiquent entre VLAN par le routeur et les réseaux distants sont joignables grâce aux routes.',
@@ -410,7 +368,7 @@ export const projets: Projet[] = [
         texte: 'Déploiement d’une infrastructure réseau segmentée et tests de bon fonctionnement.',
       },
     ],
-    documents: [{ label: '[À REMPLIR : schéma réseau et configurations]' }],
+    documents: [],
   },
 ];
 

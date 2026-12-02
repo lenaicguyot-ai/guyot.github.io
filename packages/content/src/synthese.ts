@@ -94,8 +94,6 @@ export const groupesSynthese: GroupeSynthese[] = [
     titre: 'Réalisations en milieu professionnel en cours de seconde année',
     lignes: [
       { intitule: 'WAAT : automatisation d’un processus avec Power Automate et Microsoft Forms', documents: 'Schéma du flux, documentation utilisateur', periode: DATES, croix: x(1, 3, 4) },
-      { intitule: '[À REMPLIR : réalisation de 2e année]', periode: DATES, croix: x() },
-      { intitule: '[À REMPLIR : réalisation de 2e année]', periode: DATES, croix: x() },
     ],
   },
 ];
