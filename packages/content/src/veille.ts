@@ -1,9 +1,10 @@
 import type { ArticleVeille, ItemVeille } from './types';
 
 export const veille = {
+  titre: 'Ma veille : fuites de données et alertes',
   theme: 'Fuites de données dans le monde et lien avec le RGPD.',
   sources:
-    'Retours d’experts et alertes de sécurité sur LinkedIn. [À REMPLIR : flux RSS, CERT-FR, CNIL, ANSSI, fréquence de consultation]',
+    'Je fais ma veille sur LinkedIn, où je suis les fuites de données et les alertes de sécurité : publications d’experts en cybersécurité, annonces de fuites, alertes sur les vulnérabilités et retours d’expérience. [À REMPLIR : comptes ou pages suivis, fréquence de consultation]',
   fil: [{ date: '[À REMPLIR]', titre: '[À REMPLIR : titre de l’article ou de l’alerte]', source: 'source' }] as ItemVeille[],
   article: {
     surtitre: 'De la veille à la pratique',

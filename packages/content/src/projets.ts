@@ -175,6 +175,98 @@ export const projets: Projet[] = [
     documents: [{ label: '[À REMPLIR : procédure d’installation en PDF]' }],
   },
   {
+    slug: 'atelier-vm-debian',
+    categorie: 'atelier',
+    code: 'AP',
+    badge: 'Atelier pro · À l’école',
+    titre: 'Création d’une VM Debian',
+    meta: 'École · VMware · Debian 13 · NAT',
+    resume:
+      'Création d’une machine virtuelle sous VMware et installation de Debian 13 (Linux) en mode serveur, en réseau NAT : réseau, mises à jour, accès SSH et sauvegarde par snapshot.',
+    lead: 'Projet réalisé à l’école : préparer un serveur Linux Debian virtualisé, prêt à accueillir des services (GLPI, DNS, DHCP…).',
+    contexte: [
+      'Dans le cadre du BTS SIO option SISR à H3 Hitema, la plupart des ateliers demandent un serveur Linux. Plutôt que d’utiliser une machine physique, on crée une machine virtuelle (VM) : plusieurs serveurs peuvent tourner sur le même ordinateur, et on peut revenir en arrière en cas d’erreur.',
+      'Debian est une distribution Linux libre, stable et très utilisée pour les serveurs. Elle sert de base à mes autres projets, comme le serveur GLPI.',
+    ],
+    besoins: [
+      'Hyperviseur VMware',
+      'Image ISO de Debian 13',
+      'VM sans interface graphique',
+      'Réseau NAT',
+      'Adresse IP fixe',
+      'Accès à distance en SSH',
+      'Snapshot de sauvegarde',
+    ],
+    contraintes: 'Logiciels libres pour le système, ressources limitées par l’ordinateur hôte, chaque étape documentée.',
+    etapes: [
+      {
+        titre: 'Télécharger l’image de Debian',
+        texte:
+          'Téléchargement de l’image ISO « netinst » de Debian 13 (Trixie) sur le site officiel debian.org : une petite image qui récupère les paquets à jour pendant l’installation.',
+      },
+      {
+        titre: 'Créer la machine virtuelle',
+        texte:
+          'Dans VMware : nouvelle machine virtuelle, choix de l’ISO, système invité « Debian 64 bits », puis allocation des ressources : processeur, mémoire vive et disque dur virtuel. [À REMPLIR : version de VMware, nombre de CPU, RAM, taille du disque]',
+      },
+      {
+        titre: 'Configurer la carte réseau',
+        texte:
+          'Carte réseau en mode NAT : la VM est placée dans un réseau virtuel privé créé par VMware (VMnet8) et accède à Internet en passant par l’ordinateur hôte, qui traduit ses adresses. La VM est ainsi isolée du réseau de l’école tout en pouvant télécharger ses mises à jour, et l’ordinateur hôte peut la joindre directement.',
+      },
+      {
+        titre: 'Installer Debian',
+        texte:
+          'Démarrage sur l’ISO et installation de Debian 13 : langue, clavier, nom de la machine, mot de passe root, création d’un utilisateur, partitionnement du disque (disque entier), choix d’un miroir de paquets. Au choix des logiciels, on décoche l’environnement de bureau et on garde « serveur SSH » et « utilitaires usuels du système ».',
+      },
+      {
+        titre: 'Premiers réglages',
+        texte:
+          'Connexion en root, mise à jour du système, installation de sudo et ajout de l’utilisateur au groupe sudo pour ne plus travailler directement en root.',
+        code: 'apt update && apt upgrade -y\napt install sudo -y\nusermod -aG sudo <utilisateur>',
+      },
+      {
+        titre: 'Installer les outils VMware',
+        texte:
+          'Installation d’open-vm-tools pour une meilleure intégration avec VMware : synchronisation de l’heure, arrêt propre de la VM depuis l’hyperviseur, meilleures performances.',
+        code: 'apt install open-vm-tools -y',
+      },
+      {
+        titre: 'Configurer une adresse IP fixe',
+        texte:
+          'Un serveur doit garder la même adresse. En NAT, l’adresse est choisie dans le sous-réseau VMnet8 (visible dans l’éditeur de réseau virtuel de VMware) et la passerelle est l’adresse en .2 de ce réseau. Modification du fichier /etc/network/interfaces, puis redémarrage du réseau et test d’accès à Internet. Les valeurs ci-dessous sont des exemples. [À REMPLIR : sous-réseau VMnet8 et adresse IP de la VM]',
+        code:
+          'nano /etc/network/interfaces\n\nauto ens33\niface ens33 inet static\n  address 192.168.80.50/24\n  gateway 192.168.80.2\n  dns-nameservers 8.8.8.8\n\nsystemctl restart networking\nip a\nping -c 4 debian.org',
+      },
+      {
+        titre: 'Accéder à la VM en SSH',
+        texte:
+          'Vérification que le service SSH tourne, puis connexion depuis l’ordinateur hôte (le seul à joindre directement la VM en NAT) pour administrer le serveur sans passer par la console VMware.',
+        code: 'systemctl status ssh\n\n# Depuis l’ordinateur hôte :\nssh <utilisateur>@192.168.80.50',
+      },
+      {
+        titre: 'Prendre un snapshot',
+        texte:
+          'Une fois le serveur prêt, création d’un snapshot (instantané) dans VMware : il permet de revenir à cet état propre si une installation se passe mal dans les ateliers suivants.',
+      },
+    ],
+    noteEtapes: '[À REMPLIR : captures de la création de la VM, de l’installation de Debian et de la connexion SSH]',
+    outils: ['VMware', 'Debian 13', 'Linux', 'NAT', 'Ligne de commande', 'SSH', 'open-vm-tools'],
+    resultat:
+      'Une VM Debian 13 fonctionnelle, à jour, connectée à Internet en NAT, avec une adresse IP fixe, administrable à distance en SSH et sauvegardée par un snapshot, prête à recevoir des services.',
+    competences: [
+      {
+        titre: 'Mettre à disposition un service',
+        texte: 'Préparation et installation d’un serveur Linux virtualisé, base des services déployés ensuite, avec tests de connexion.',
+      },
+      {
+        titre: 'Gérer le patrimoine informatique',
+        texte: 'Utilisation de la virtualisation pour optimiser les ressources matérielles et sauvegarde de l’état du serveur par snapshot.',
+      },
+    ],
+    documents: [{ label: '[À REMPLIR : procédure de création de la VM en PDF]' }],
+  },
+  {
     slug: 'atelier-cisco',
     categorie: 'atelier',
     code: 'AP',

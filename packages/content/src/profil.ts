@@ -32,9 +32,8 @@ export const experience: EtapeParcours[] = [
   { periode: '2023', titre: 'Stage · Equinix · machine virtuelle, réseau, programmation' },
 ];
 
-/** Section « $ man bts-sio-sisr » : six blocs façon page de manuel (titres « // »). */
+/** Section « Le BTS SIO » : présentation, option, école et épreuves. */
 export const bts = {
-  commande: 'man bts-sio-sisr',
   blocs: [
     {
       titre: 'Qu’est-ce que le BTS SIO ?',

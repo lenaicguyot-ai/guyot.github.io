@@ -78,6 +78,7 @@ export const groupesSynthese: GroupeSynthese[] = [
       { intitule: 'Veille technologique et juridique : fuites de données et RGPD', documents: 'Fiches de veille, sources', periode: DATES, croix: x(5) },
       { intitule: 'Gestion de l’identité professionnelle (profil LinkedIn)', periode: DATES, croix: x(5) },
       { intitule: 'Atelier pro H3 Hitema : serveur GLPI complet sur Debian (pile LAMP, Webmin, ticketing)', documents: 'Procédure d’installation, captures', periode: DATES, croix: x(0, 1, 4) },
+      { intitule: 'Atelier pro H3 Hitema : création d’une machine virtuelle Debian 13 (Linux) sous VMware, en NAT', documents: 'Procédure de création, captures', periode: DATES, croix: x(0, 4) },
       { intitule: 'Atelier pro H3 Hitema : VLAN, routage inter-VLAN et routage statique sur équipements Cisco', documents: 'Schéma réseau, plan d’adressage, configurations', periode: DATES, croix: x(0, 3, 4) },
     ],
   },
