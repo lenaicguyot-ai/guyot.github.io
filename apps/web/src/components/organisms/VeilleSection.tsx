@@ -19,7 +19,24 @@ export function VeilleSection() {
           <p className="text-body text-ink">
             <RichText text={veille.sources} />
           </p>
+          <p className="font-sans text-caption font-bold uppercase text-ink-soft">Pages LinkedIn suivies</p>
+          <ul className="flex flex-col gap-2 text-body">
+            {veille.pagesLinkedin.map((p) => (
+              <li key={p.nom} className="flex flex-col">
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-ink underline decoration-2 underline-offset-4 hover:text-coral-text"
+                >
+                  {p.nom}
+                </a>
+                <span className="text-ink-soft">{p.sujet}</span>
+              </li>
+            ))}
+          </ul>
         </Panel>
+        {veille.fil.length > 0 && (
         <Panel title="Fil de veille" className="md:col-span-2">
           <ul>
             {veille.fil.map((item, i) => (
@@ -34,6 +51,7 @@ export function VeilleSection() {
             ))}
           </ul>
         </Panel>
+        )}
       </Reveal>
 
       <Reveal className="mt-gutter">

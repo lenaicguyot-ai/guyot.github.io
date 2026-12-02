@@ -99,9 +99,11 @@ export function ProjectDetail({ projet }: { projet: Projet }) {
                   <RichText text={projet.resultat} />
                 </p>
               </Panel>
-              <Panel title="Outils">
-                {projet.outils.length > 0 ? <TagList items={projet.outils} /> : <RichText text="[À REMPLIR : outils utilisés]" />}
-              </Panel>
+              {projet.outils.length > 0 && (
+                <Panel title="Outils">
+                  <TagList items={projet.outils} />
+                </Panel>
+              )}
               {projet.documents.length > 0 && (
               <Panel title="Documents" variant="halftone">
                 <ul className="flex flex-col gap-2 text-body">
@@ -119,21 +121,13 @@ export function ProjectDetail({ projet }: { projet: Projet }) {
                 </ul>
               </Panel>
               )}
-              {projet.competences.length > 0 ? (
-                projet.competences.map((c) => (
-                  <Panel key={c.titre} title={c.titre}>
-                    <p className="text-body text-ink">
-                      <RichText text={c.texte} />
-                    </p>
-                  </Panel>
-                ))
-              ) : (
-                <Panel title="Compétences mobilisées" className="md:col-span-2">
+              {projet.competences.map((c) => (
+                <Panel key={c.titre} title={c.titre}>
                   <p className="text-body text-ink">
-                    <RichText text="[À REMPLIR : lien avec le référentiel SISR]" />
+                    <RichText text={c.texte} />
                   </p>
                 </Panel>
-              )}
+              ))}
             </Reveal>
           </section>
         </div>
