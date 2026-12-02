@@ -88,10 +88,10 @@ export const projets: Projet[] = [
     code: 'AP',
     badge: 'Atelier pro · À l’école',
     titre: 'Serveur GLPI complet',
-    meta: 'École · GLPI · MariaDB · PHP · Webmin',
+    meta: 'École · GLPI · MariaDB · PHP · Webmin · Agent GLPI',
     resume:
-      'Installation et configuration d’un serveur GLPI sur Debian (pile LAMP), administré avec Webmin, avec le ticketing configuré pour gérer les demandes d’assistance.',
-    lead: 'Projet réalisé à l’école : mise en place d’un serveur de gestion de parc et de helpdesk sur Debian, avec une pile LAMP (Linux, Apache, MariaDB, PHP), une administration web via Webmin et un ticketing prêt à l’emploi.',
+      'Installation et configuration d’un serveur GLPI sur Debian (pile LAMP), administré avec Webmin, avec le ticketing configuré et l’inventaire automatique des postes par l’agent GLPI.',
+    lead: 'Projet réalisé à l’école : mise en place d’un serveur de gestion de parc et de helpdesk sur Debian, avec une pile LAMP (Linux, Apache, MariaDB, PHP), une administration web via Webmin, un ticketing prêt à l’emploi et l’inventaire automatique des postes.',
     contexte: [
       "Dans le cadre de l'atelier professionnel du BTS SIO option SISR à H3 Hitema, l'objectif était de déployer un serveur de gestion de parc informatique. GLPI (Gestionnaire Libre de Parc Informatique) est un logiciel libre utilisé en entreprise pour inventorier le matériel et les logiciels et pour gérer les demandes d'assistance (tickets).",
       "C'est aussi l'outil que j'utilise en alternance chez WAAT pour traiter les demandes : ce projet m'a permis de comprendre son fonctionnement côté serveur.",
@@ -103,6 +103,7 @@ export const projets: Projet[] = [
       'Administration web (Webmin)',
       'Accès par navigateur',
       'Ticketing opérationnel',
+      'Inventaire automatique des postes',
       'Comptes par défaut sécurisés',
     ],
     contraintes: 'Utiliser uniquement des logiciels libres et documenter chaque étape pour pouvoir refaire l’installation.',
@@ -120,48 +121,105 @@ export const projets: Projet[] = [
           'curl -o setup-repos.sh https://raw.githubusercontent.com/webmin/webmin/master/setup-repos.sh\nsh setup-repos.sh\napt install webmin --install-recommends -y\n\n# Accès : https://<IP-du-serveur>:10000',
       },
       {
-        titre: 'Installer la pile LAMP',
+        titre: 'Installer Apache',
         texte:
-          'Serveur web Apache, base de données MySQL (MariaDB, la version fournie par Debian, compatible MySQL) et PHP avec les extensions nécessaires à GLPI.',
-        code:
-          'apt install apache2 mariadb-server php libapache2-mod-php \\\n  php-mysql php-curl php-gd php-intl php-xml php-mbstring php-zip php-bz2 php-ldap -y',
+          'Apache est le serveur web : c’est lui qui répond aux navigateurs et leur envoie les pages de GLPI. Pour vérifier, j’ouvre l’adresse du serveur dans un navigateur : la page par défaut d’Apache sous Debian doit apparaître.',
+        code: 'apt install apache2 -y\nsystemctl status apache2',
       },
       {
-        titre: 'Créer la base de données',
-        texte: 'Sécurisation de MySQL, puis création de la base et de l’utilisateur dédiés à GLPI.',
-        code:
-          "mysql_secure_installation\nmysql -u root -p\nCREATE DATABASE glpi;\nCREATE USER 'glpi'@'localhost' IDENTIFIED BY 'motdepasse';\nGRANT ALL PRIVILEGES ON glpi.* TO 'glpi'@'localhost';\nFLUSH PRIVILEGES;",
-      },
-      {
-        titre: 'Déposer GLPI',
-        texte: 'Téléchargement depuis le site officiel, décompression dans /var/www/ et droits donnés à l’utilisateur d’Apache.',
-        code: 'tar -xzf glpi-x.x.x.tgz -C /var/www/\nchown -R www-data:www-data /var/www/glpi',
-      },
-      { titre: 'Configurer Apache', texte: 'Publication de GLPI dans Apache, puis rechargement du service.' },
-      {
-        titre: 'Installer depuis le navigateur',
-        texte: 'Assistant d’installation de GLPI : vérification des prérequis, connexion à la base glpi, création des tables.',
-      },
-      {
-        titre: 'Sécuriser',
+        titre: 'Nommer le serveur',
         texte:
-          'Changement des mots de passe des comptes par défaut (glpi, tech, normal, post-only) et suppression du fichier d’installation.',
+          'Je donne au serveur un nom complet (FQDN) dans /etc/hostname, je l’associe à son adresse dans /etc/hosts, puis je le déclare à Apache avec un petit fichier de configuration pour éviter l’avertissement « could not reliably determine the server’s FQDN ». [À REMPLIR : nom de ton serveur]',
+        code:
+          'echo <nom-du-serveur> > /etc/hostname\nnano /etc/hosts\necho "ServerName <nom-du-serveur>" > /etc/apache2/conf-available/fqdn.conf\na2enconf fqdn',
+      },
+      {
+        titre: 'Installer et sécuriser MariaDB',
+        texte:
+          'MariaDB est la base de données de GLPI (compatible MySQL). Le script de sécurisation protège le compte root de la base, supprime les comptes anonymes et la base de test, puis recharge les droits.',
+        code: 'apt install mariadb-server -y\nmariadb-secure-installation',
+      },
+      {
+        titre: 'Créer la base de données de GLPI',
+        texte:
+          'Je crée une base et un utilisateur réservés à GLPI, qui n’a des droits que sur cette base : si son mot de passe était découvert, seules les données de GLPI seraient touchées.',
+        code:
+          "mariadb -u root -p\nCREATE DATABASE glpi CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;\nCREATE USER 'glpi'@'localhost' IDENTIFIED BY 'MotDePasseFort';\nGRANT ALL PRIVILEGES ON glpi.* TO 'glpi'@'localhost';\nFLUSH PRIVILEGES;\nEXIT;",
+      },
+      {
+        titre: 'Installer PHP et ses extensions',
+        texte:
+          'PHP exécute le code de GLPI. J’installe PHP, le module qui le relie à Apache et les extensions demandées par GLPI, puis je redémarre Apache et MariaDB.',
+        code:
+          'apt install php libapache2-mod-php php-mysql php-ldap php-mbstring php-curl \\\n  php-gd php-xml php-intl php-bcmath php-bz2 php-zip php-apcu -y\nsystemctl restart apache2 mariadb',
+      },
+      {
+        titre: 'Télécharger et placer GLPI',
+        texte:
+          'Je récupère l’archive officielle de GLPI sur GitHub, je l’extrais dans /var/www/, puis je donne les fichiers à www-data, l’utilisateur avec lequel Apache tourne. [À REMPLIR : version de GLPI]',
+        code:
+          'wget https://github.com/glpi-project/glpi/releases/download/<version>/glpi-<version>.tgz\ntar -xzf glpi-<version>.tgz -C /var/www/\nchown -R www-data:www-data /var/www/glpi\nchmod -R 755 /var/www/glpi',
+      },
+      {
+        titre: 'Créer le site GLPI dans Apache',
+        texte:
+          'Le fichier glpi.conf indique à Apache que le site se trouve dans /var/www/glpi/public. J’active ce site à la place du site par défaut, j’active le module de réécriture d’URL, puis je redémarre Apache.',
+        code:
+          'nano /etc/apache2/sites-available/glpi.conf\n\n<VirtualHost *:80>\n  ServerName <nom-du-serveur>\n  DocumentRoot /var/www/glpi/public\n  <Directory /var/www/glpi/public>\n    Require all granted\n    RewriteEngine On\n    RewriteCond %{REQUEST_FILENAME} !-f\n    RewriteRule ^(.*)$ index.php [QSA,L]\n  </Directory>\n</VirtualHost>\n\na2dissite 000-default.conf\na2ensite glpi.conf\na2enmod rewrite\nsystemctl restart apache2',
+      },
+      {
+        titre: 'Lancer l’assistant d’installation',
+        texte:
+          'Dans le navigateur, GLPI propose de choisir la langue, puis vérifie le serveur. S’il manque des extensions PHP, je les installe et je redémarre Apache jusqu’à ce que tous les contrôles soient au vert. Je renseigne ensuite la connexion à la base (serveur localhost, utilisateur glpi) et GLPI crée ses tables.',
+      },
+      {
+        titre: 'Se connecter et sécuriser',
+        texte:
+          'Je me connecte avec le compte administrateur par défaut et j’arrive sur le tableau de bord. Je change ensuite les mots de passe des quatre comptes créés par défaut (glpi, tech, normal, post-only) et je supprime le fichier d’installation.',
         code: 'rm /var/www/glpi/install/install.php',
       },
       {
-        titre: 'Configurer le ticketing',
+        titre: 'Créer les utilisateurs et les profils',
         texte:
-          'Création des catégories de tickets, des utilisateurs et des groupes de techniciens, attribution des profils (self-service pour les utilisateurs, technicien pour le support), puis création et suivi de tickets de test : ouverture, attribution, traitement et clôture. [À REMPLIR : catégories et groupes créés]',
+          'Je crée des comptes de test avec des profils différents pour vérifier qui peut faire quoi : Super-Admin (tous les droits), Technicien (traite les tickets), Self-Service (crée et suit ses propres tickets) et Observateur (suit un ticket sans pouvoir agir). [À REMPLIR : noms de tes comptes de test]',
+      },
+      {
+        titre: 'Tester un ticket de bout en bout',
+        texte:
+          'En changeant de compte à chaque étape : l’utilisateur Self-Service ouvre un ticket et ajoute un observateur, le technicien le prend en charge et propose une solution en demandant une validation, puis l’utilisateur valide la solution et le ticket passe en « Résolu ». Chaque compte ne voit que ce que son profil autorise.',
+      },
+      {
+        titre: 'Activer l’inventaire dans GLPI',
+        texte:
+          'Depuis GLPI 10, l’inventaire est intégré : dans Administration › Inventaire, j’active l’inventaire et j’enregistre. GLPI peut alors recevoir les fiches envoyées par les ordinateurs sur l’adresse /front/inventory.php.',
+      },
+      {
+        titre: 'Installer l’agent GLPI sur un poste',
+        texte:
+          'L’agent GLPI est un petit programme installé sur l’ordinateur à inventorier. Sous Linux, je télécharge l’installeur depuis le dépôt officiel de l’agent sur GitHub, je le rends exécutable et je le lance. [À REMPLIR : version de l’agent, poste inventorié]',
+        code: 'chmod +x glpi-agent-<version>-linux-installer.pl\n./glpi-agent-<version>-linux-installer.pl',
+      },
+      {
+        titre: 'Indiquer le serveur à l’agent',
+        texte:
+          'Dans le fichier de configuration de l’agent, j’indique l’adresse du serveur GLPI pour qu’il sache où envoyer l’inventaire. Je redémarre le service, puis je lance l’agent une première fois à la main pour forcer l’envoi.',
+        code:
+          'nano /etc/glpi-agent/conf.d/00-install.cfg\nserver = http://<nom-du-serveur>/front/inventory.php\n\nsystemctl restart glpi-agent\nglpi-agent',
+      },
+      {
+        titre: 'Vérifier le poste dans le parc',
+        texte:
+          'Dans GLPI, menu Parc › Ordinateurs : le poste apparaît avec sa fiche remplie automatiquement (système, processeur, mémoire, disques, logiciels installés). Plus besoin de saisir les postes à la main.',
       },
     ],
-    noteEtapes: '[À REMPLIR : captures de Webmin, de l’assistant GLPI et d’un ticket de test]',
-    outils: ['Debian', 'Apache', 'MariaDB', 'PHP', 'GLPI', 'Webmin', 'Ligne de commande'],
+    noteEtapes: '[À REMPLIR : captures de Webmin, de l’assistant GLPI et d’un ticket de test et du poste inventorié]',
+    outils: ['Debian', 'Apache', 'MariaDB', 'PHP', 'GLPI', 'Webmin', 'Agent GLPI', 'Ligne de commande'],
     resultat:
-      'GLPI est accessible depuis un navigateur, le serveur s’administre via Webmin et le ticketing permet de créer, attribuer et suivre les demandes d’assistance.',
+      'GLPI est accessible depuis un navigateur, le serveur s’administre via Webmin le ticketing permet de créer, attribuer et suivre les demandes d’assistance, et les postes remontent automatiquement dans le parc grâce à l’agent GLPI.',
     competences: [
       {
         titre: 'Gérer le patrimoine informatique',
-        texte: 'Mise en place d’un outil pour recenser les ressources numériques. Habilitations : comptes et profils GLPI.',
+        texte: 'Recensement automatique des ressources numériques avec l’agent GLPI. Habilitations : comptes et profils GLPI.',
       },
       {
         titre: 'Répondre aux demandes d’assistance',
@@ -215,9 +273,34 @@ export const projets: Projet[] = [
           'Carte réseau en mode NAT : la VM est placée dans un réseau virtuel privé créé par VMware (VMnet8) et accède à Internet en passant par l’ordinateur hôte, qui traduit ses adresses. La VM est ainsi isolée du réseau de l’école tout en pouvant télécharger ses mises à jour, et l’ordinateur hôte peut la joindre directement.',
       },
       {
-        titre: 'Installer Debian',
+        titre: 'Lancer l’installateur',
         texte:
-          'Démarrage sur l’ISO et installation de Debian 13 : langue, clavier, nom de la machine, mot de passe root, création d’un utilisateur, partitionnement du disque (disque entier), choix d’un miroir de paquets. Au choix des logiciels, on décoche l’environnement de bureau et on garde « serveur SSH » et « utilitaires usuels du système ».',
+          'La VM démarre sur l’ISO et affiche le menu de Debian. Je choisis l’installation graphique, plus simple à suivre, puis la langue (français), le pays (France, pour le fuseau horaire et le format des dates) et le clavier (AZERTY français, sinon les mots de passe tapés ensuite ne seraient pas les bons).',
+      },
+      {
+        titre: 'Nommer la machine',
+        texte:
+          'Je donne un nom à la machine (hostname), qui l’identifie sur le réseau. Je laisse le domaine vide : la VM ne fait partie d’aucun domaine pour l’instant. [À REMPLIR : nom choisi]',
+      },
+      {
+        titre: 'Créer les comptes',
+        texte:
+          'Je définis un mot de passe robuste pour root, le compte qui a tous les droits, puis je crée un compte utilisateur normal pour le travail courant. À savoir : quand root a un mot de passe, l’utilisateur n’est pas ajouté au groupe sudo, je le fais après l’installation.',
+      },
+      {
+        titre: 'Partitionner le disque avec LVM',
+        texte:
+          'Je choisis le partitionnement assisté sur tout le disque avec LVM : il permet d’agrandir un volume ou d’ajouter un disque plus tard sans réinstaller. Je garde tout dans une seule partition (le plus simple pour débuter), je confirme l’écriture sur le disque virtuel vide et j’utilise tout l’espace disponible. Debian crée un volume pour le système en ext4, un volume d’échange (swap) et une petite partition de démarrage.',
+      },
+      {
+        titre: 'Choisir le miroir et les logiciels',
+        texte:
+          'Grâce au NAT, la VM a accès à Internet : j’utilise un miroir réseau en France (deb.debian.org) pour récupérer des paquets à jour, et je refuse l’envoi de statistiques d’utilisation. Au choix des logiciels, je garde « serveur SSH » et « utilitaires usuels du système » et je décoche l’environnement de bureau, inutile sur un serveur.',
+      },
+      {
+        titre: 'Installer GRUB et redémarrer',
+        texte:
+          'J’installe le chargeur de démarrage GRUB sur le disque principal (/dev/sda), sans lui la VM ne saurait pas lancer Debian. Je retire l’ISO du lecteur virtuel, je redémarre et je me connecte avec mon compte.',
       },
       {
         titre: 'Premiers réglages',

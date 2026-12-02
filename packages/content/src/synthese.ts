@@ -8,7 +8,6 @@ export const enteteSynthese = {
   session: 'BTS Services informatiques aux organisations · Session 2027 · Épreuve E5',
   titre: 'Tableau de synthèse des réalisations professionnelles',
   nom: 'GUYOT Lénaïc',
-  numeroCandidat: '[À REMPLIR]',
   centre: 'H3 Hitema',
   option: 'SISR',
 };
@@ -68,7 +67,7 @@ export const colonnesSynthese: ColonneSynthese[] = [
   },
 ];
 
-const DATES = '[À REMPLIR]';
+const DATES = '2025-2026';
 
 export const groupesSynthese: GroupeSynthese[] = [
   {
@@ -77,7 +76,7 @@ export const groupesSynthese: GroupeSynthese[] = [
       { intitule: 'Portfolio en ligne (React, TypeScript, hébergé sur GitHub Pages)', documents: 'Site web, dépôt GitHub', periode: DATES, croix: x(5) },
       { intitule: 'Veille technologique et juridique : fuites de données et RGPD', documents: 'Fiches de veille, sources', periode: DATES, croix: x(5) },
       { intitule: 'Gestion de l’identité professionnelle (profil LinkedIn)', periode: DATES, croix: x(5) },
-      { intitule: 'Atelier pro H3 Hitema : serveur GLPI complet sur Debian (pile LAMP, Webmin, ticketing)', documents: 'Procédure d’installation, captures', periode: DATES, croix: x(0, 1, 4) },
+      { intitule: 'Atelier pro H3 Hitema : serveur GLPI complet sur Debian (pile LAMP, Webmin, ticketing, inventaire par l’agent GLPI)', documents: 'Procédure d’installation, captures', periode: DATES, croix: x(0, 1, 4) },
       { intitule: 'Atelier pro H3 Hitema : création d’une machine virtuelle Debian 13 (Linux) sous VMware, en NAT', documents: 'Procédure de création, captures', periode: DATES, croix: x(0, 4) },
       { intitule: 'Atelier pro H3 Hitema : VLAN, routage inter-VLAN et routage statique sur équipements Cisco', documents: 'Schéma réseau, plan d’adressage, configurations', periode: DATES, croix: x(0, 3, 4) },
     ],
