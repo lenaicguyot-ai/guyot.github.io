@@ -98,13 +98,13 @@ export const bts = {
       titre: 'Épreuve E5 — Portfolio professionnel',
       sousTitre: 'Présentation du portfolio numérique',
       texte:
-        "L'épreuve E5 consiste en la constitution et la présentation d'un portfolio numérique retraçant le parcours de l'étudiant tout au long de sa formation. Il documente les compétences acquises, les projets réalisés en école et en alternance, les certifications obtenues ainsi que la démarche de veille technologique. Le jury évalue la capacité à valoriser son parcours, à structurer une présentation professionnelle et à justifier les choix techniques effectués.",
+        "Je construis et présente un portfolio numérique qui retrace mon parcours : compétences, projets réalisés à l'école et en entreprise, tableau de synthèse et démarche de veille. Le jury évalue la mise en valeur du parcours, la clarté de la présentation et la justification des choix techniques.",
     },
     {
       titre: 'Épreuve E6 — Administration des systèmes et des réseaux',
       sousTitre: 'Situations professionnelles en infrastructure SISR',
       texte:
-        "L'épreuve E6 évalue les compétences en administration des systèmes et des réseaux. L'étudiant présente à l'oral des situations professionnelles issues de son alternance ou de ses travaux en formation, formalisées sous forme de fiches projet. Sont évalués : l'installation et la configuration de serveurs et équipements réseau, la gestion des utilisateurs et des droits d'accès, la mise en place de services (DNS, DHCP, VPN, supervision), ainsi que la documentation technique produite.",
+        "Je présente à l'oral des situations professionnelles issues de l'école ou de l'entreprise, rédigées sous forme de fiches. Elles montrent l'installation et la configuration de serveurs et d'équipements réseau, la gestion des utilisateurs et des droits, la mise en place de services (DNS, DHCP, VPN, supervision) et la documentation technique.",
     },
     {
       titre: 'Épreuve E7 — Cybersécurité des services informatiques',
@@ -169,7 +169,7 @@ export const competences: GroupeCompetences[] = [
   {
     titre: 'Support',
     icone: 'terminal',
-    items: ['Gestion de tickets', 'Comptes et droits', 'Microsoft 365', 'Teams', 'Sellsy', 'Préparation de postes'],
+    items: ['Gestion de tickets', 'Comptes et droits', 'Microsoft 365', 'Teams', 'Outils métier', 'Préparation de postes'],
   },
   {
     titre: 'Systèmes',
@@ -184,7 +184,7 @@ export const competences: GroupeCompetences[] = [
   {
     titre: 'Sécurité',
     icone: 'bouclier',
-    items: ['Accès conditionnel', 'Conformité Intune', 'EDR / XDR', 'Zscaler', 'RGPD', 'Veille cybersécurité'],
+    items: ['Accès conditionnel', 'Conformité Intune', 'EDR / XDR', 'SASE / Proxy web', 'Gestion des correctifs', 'Veille cybersécurité'],
   },
 ];
 
