@@ -20,9 +20,6 @@ export function ContactSection() {
               Voir mon LinkedIn
             </ButtonLink>
           </div>
-          <p className="text-body text-ink">
-            E-mail : <a className="font-bold underline hover:text-coral-text" href={`mailto:${profil.email}`}>{profil.email}</a>
-          </p>
         </Panel>
         <Panel variant="halftone" className="relative overflow-visible" bodyClassName="items-center justify-center gap-4 p-6">
           <CloudArt className="w-32" />
